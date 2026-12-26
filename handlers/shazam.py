@@ -1,7 +1,7 @@
 import os
 import logging
 from aiogram import Router, F, Bot
-from aiogram.types import Message
+from aiogram.types import Message, FSInputFile
 from services.shazam import recognize_audio
 from services.downloader import search_tracks, download_audio_by_id
 from database import save_to_cache
