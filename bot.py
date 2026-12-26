@@ -33,6 +33,7 @@ except Exception:
 # 3. Qolgan kutubxona va modullarni import qilish
 from youtube_downloader import download_youtube_audio
 from aiogram import Bot, Dispatcher
+from aiohttp import web
 from database import init_db
 from handlers import start, download, admin, referral, shazam  # <-- shazam qo'shildi
 
@@ -43,11 +44,25 @@ BOT_TOKEN = os.environ.get("BOT_TOKEN")
 # Bu yerda avval qo'shimcha, boshqa joyga cookies.txt yozadigan va
 # hech qayerda ishlatilmaydigan chalkash kod bor edi — olib tashlandi.
 
+async def start_web_server():
+    # Render Web Service ochiq port talab qiladi
+    app = web.Application()
+
+    async def health(request):
+        return web.Response(text="OK")
+
+    app.router.add_get("/", health)
+    runner = web.AppRunner(app)
+    await runner.setup()
+    await web.TCPSite(runner, "0.0.0.0", int(os.environ.get("PORT", 10000))).start()
+
+
 async def main():
     logging.basicConfig(level=logging.INFO)
 
     # Ma'lumotlar bazasini asinxron ishga tushirish
     await init_db()
+    await start_web_server()
 
     # PO Token / JS Challenge provider'lar haqiqatda ishlayaptimi — buni
     # fon rejimida (botni bloklamasdan) tekshirib, loglarga chiqaramiz.
