@@ -3,7 +3,7 @@ import aiosqlite
 from datetime import datetime
 
 # Railway Volume uchun papka va baza fayli yo'li
-DB_DIR = "/app/data"
+DB_DIR = os.getenv("DB_DIR") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
 DB_NAME = os.path.join(DB_DIR, "database.db")
 
 # Agar /app/data papkasi bo'lmasa, uni yaratish
