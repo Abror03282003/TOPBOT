@@ -71,6 +71,15 @@ async def download_audio_by_id(video_id_or_url: str, track_title: str = None, *a
         'user_agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36'
     }
 
+    # Render Secret File faqat o'qish uchun, yt-dlp esa cookie faylga yozadi
+    secret_cookies = "/etc/secrets/cookies.txt"
+    if os.path.exists(secret_cookies):
+        shutil.copyfile(secret_cookies, "/tmp/cookies.txt")
+        ydl_opts['cookiefile'] = "/tmp/cookies.txt"
+
+    # YouTube tekshiruvi uchun JavaScript muhiti
+    ydl_opts['js_runtimes'] = {'node': {}, 'deno': {}}
+
     def _yt_dlp_download():
         try:
             with YoutubeDL(ydl_opts) as ydl:
