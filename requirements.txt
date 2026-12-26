@@ -1,7 +1,7 @@
 aiogram>=3.0.0
 aiosqlite
 shazamio
-yt-dlp
+yt-dlp[default]
 bgutil-ytdlp-pot-provider>=1.1.0
 imageio-ffmpeg
 pydub
